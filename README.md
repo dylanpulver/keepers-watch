@@ -4,6 +4,8 @@ Six nights of fog. The fishing boats can't see a thing, and you have the lamp. T
 
 **Play it free in your browser: https://dylanpulver.github.io/keepers-watch/** (desktop or phone, headphones recommended)
 
+Gameplay video (2:54): https://youtu.be/1w1EW1OzZBU
+
 ![Keeper's Watch](assets/img/cover.jpg)
 
 ## How to play
@@ -55,7 +57,7 @@ Plain JavaScript modules on an HTML canvas, no framework, no build step.
 - `src/render.js`: sea, fog (one value per tile, drawn small and scaled up so it blurs, with drifting mist), the beam, charted rocks, berths and boats.
 - `src/audio.js`: loading, the radio channel, narration with music ducking, and the generated score.
 - `src/main.js`: screens, input, the fixed-step loop and saved progress.
-- `tools/`: `voices.py` (makes all speech and sound effects with the ElevenLabs API), `verify-voices.py`, `check.mjs`, `try.mjs` (plays a night in headless Chrome and screenshots it), `record.mjs` (records the gameplay video), `img.py` (key art).
+- `tools/`: `voices.py` (makes all speech and sound effects with the ElevenLabs API), `verify-voices.py`, `check.mjs`, `try.mjs` (plays a night in headless Chrome and screenshots it), `record.mjs` (records the gameplay video), `img.py` (key art). `art-src/` holds the key art source, the cover and the deck pages.
 
 ## Built for this hackathon
 

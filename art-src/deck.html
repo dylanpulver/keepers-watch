@@ -1,0 +1,90 @@
+<!DOCTYPE html><html><head><meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,700&family=IBM+Plex+Mono:wght@400;600&family=Nunito:wght@400;700&display=swap" rel="stylesheet">
+<style>
+@page{size:1280px 720px;margin:0}
+body{margin:0;background:#070b14;color:#f1e7d3;font-family:Nunito,sans-serif}
+.s{width:1280px;height:720px;box-sizing:border-box;padding:54px 70px;page-break-after:always;position:relative;overflow:hidden;background:#0a101c}
+h1{font:700 92px/0.95 Fraunces,serif;margin:0 0 18px}
+h2{font:700 44px/1.1 Fraunces,serif;margin:0 0 26px;color:#f1e7d3}
+.kick{font:600 14px "IBM Plex Mono",monospace;letter-spacing:3px;color:#f2b544;margin-bottom:10px}
+p,li{font-size:21px;line-height:1.45;color:#ddd3c0}
+ul{padding-left:22px;margin:0} li{margin-bottom:11px}
+b,.k{color:#f2b544}
+.row{display:flex;gap:38px;align-items:flex-start}
+.row img{border-radius:10px;border:1px solid #2a3347;box-shadow:0 10px 40px rgba(0,0,0,.5)}
+.foot{position:absolute;bottom:26px;left:70px;right:70px;font:400 15px "IBM Plex Mono",monospace;color:#7f8a9c}
+.cover{padding:0;background:linear-gradient(90deg,rgba(5,8,15,.92) 0%,rgba(5,8,15,.5) 45%,rgba(5,8,15,0) 72%),url(../assets/img/keyart.jpg) center/cover}
+.cover .t{position:absolute;left:70px;top:150px;width:520px}
+table{border-collapse:collapse;width:100%;font-size:19px}
+td{border-bottom:1px solid #253045;padding:10px 12px;vertical-align:top;color:#ddd3c0;line-height:1.35}
+td:first-child{color:#f2b544;font-weight:700;width:300px}
+.q{font:400 18px/1.5 "IBM Plex Mono",monospace;color:#e8dcc4;background:#111a2a;border-left:3px solid #f2b544;padding:12px 16px;border-radius:6px;margin:0 0 12px}
+</style></head><body>
+
+<div class="s cover"><div class="t">
+<div class="kick">ULTIMATE AI GAME HACKATHON</div>
+<h1>Keeper's<br>Watch</h1>
+<p style="font-size:25px;color:#efe4cc">Talk the fishing boats home through the fog. Five voiced captains, six nights, one lighthouse.</p>
+<p style="margin-top:34px;font-size:19px">Play free: <b>dylanpulver.github.io/keepers-watch</b></p>
+</div></div>
+
+<div class="s"><div class="kick">THE GAME</div><h2>You have the lamp. They have nothing.</h2>
+<div class="row"><img src="deck/f33.jpg" width="640"><div>
+<ul>
+<li>Boats come in out of the fog. Pick one and give it a heading: <b>north, east, south, west</b>, or drop anchor.</li>
+<li>Each boat ties up only at the berth with <b>its colour</b>.</li>
+<li><b>Rocks hide in the fog.</b> You see them only when the beam sweeps over them, or a captain calls them out.</li>
+<li>Every rock you see stays <b>pencilled on your chart</b>, even when you retry.</li>
+</ul></div></div>
+<div class="foot">Click or tap a boat (or 1 to 5), arrow keys or WASD for a heading, Space to anchor. Phone buttons included.</div></div>
+
+<div class="s"><div class="kick">SIX NIGHTS</div><h2>A small rule set that keeps growing</h2>
+<div class="row"><div style="flex:1"><ul>
+<li><b>First Fog</b>: two boats, learn the beam.</li>
+<li><b>Crossing Water</b>: two boats want the same water; anchor one.</li>
+<li><b>The Narrows</b>: a wall of rocks with one gap.</li>
+<li><b>Market Night</b>: five boats at once.</li>
+<li><b>Thick Fog</b>: the lamp reaches half as far.</li>
+<li><b>Lamp Out</b>: no beam at all. Only the boats' lights and their voices.</li>
+</ul><p style="margin-top:20px">One wreck allowed per night. No wrecks for two stars; no wrecks inside par for three.</p></div>
+<img src="deck/f150.jpg" width="560"></div></div>
+
+<div class="s"><div class="kick">BEST PROJECT BUILT WITH ELEVENLABS</div><h2>The voices carry the game</h2>
+<div class="row"><div style="flex:1">
+<p>68 lines made with <b>ElevenLabs Text to Speech</b>, five captains and a harbor master, each with a voice and a temper:</p>
+<div class="q">MOSS: "Breakers ahead, Keeper! Rocks!"</div>
+<div class="q">TOMAS: "Uh, Keeper? … First season. Please talk me in."</div>
+<div class="q">ODILE: "Vessel ahead, close. Advise."</div>
+<p>They answer every order and warn you two lengths ahead, which is how you play the last night with the lamp out. All six sound effects are <b>ElevenLabs Sound Effects</b>.</p>
+</div><div style="width:470px">
+<p style="font-size:19px">In the game they speak through a <b>radio built in Web Audio</b>: band-pass filter, light saturation, a push-to-talk click, on one channel. Warnings cut in, a reply to your order cuts in over chatter, and arrivals wait their turn.</p>
+<p style="font-size:19px">Every line is checked against its script by a local Whisper model (<b>tools/verify-voices.py</b>); five that came out clipped or unclear were rewritten and made again.</p>
+</div></div></div>
+
+<div class="s"><div class="kick">USE OF AI</div><h2>Every tool, and what it did</h2>
+<table>
+<tr><td>Claude (Anthropic), in Claude Code</td><td>Designed the game and rules, wrote all the code (about 1,100 lines), the six nights and the script.</td></tr>
+<tr><td>ElevenLabs Text to Speech</td><td>All 68 spoken lines, through the API (<b>tools/voices.py</b> reads <b>src/script.json</b>).</td></tr>
+<tr><td>ElevenLabs Sound Effects</td><td>Foghorn, harbor ambience loop, radio click, hull on rock, ship's bell, rope creak.</td></tr>
+<tr><td>OpenAI GPT Image</td><td>Title key art and cover. The harbor is drawn live in code.</td></tr>
+<tr><td>whisper.cpp (local)</td><td>Checks every voice file against its line.</td></tr>
+<tr><td>Web Audio API</td><td>The music: a drone and bell notes from a seeded random walk, generated live. No recorded music.</td></tr>
+</table></div>
+
+<div class="s"><div class="kick">ARCHITECTURE</div><h2>One simulation, three users</h2>
+<div class="row"><div style="flex:1"><ul>
+<li><b>sim.js</b>: the rules, pure and deterministic in 100 ms ticks, no DOM. It emits events; the game turns them into voices, sound and captions.</li>
+<li><b>planner.js</b>: a test bot using cooperative space-time A*. Each boat gets the fastest route that keeps clear of every boat planned before it, waiting at anchor when it must.</li>
+<li><b>tools/check.mjs</b>: the bot must win every night with no wreck, and a player who does nothing must not win. The bot's time sets par.</li>
+<li>The same bot drives the gameplay video, through the same commands a player uses.</li>
+</ul></div><img src="deck/f112.jpg" width="500"></div>
+<div class="foot">Plain JavaScript modules on a canvas · no framework · no build step · runs on desktop and phone</div></div>
+
+<div class="s" style="display:flex;flex-direction:column;justify-content:center">
+<div class="kick">PLAY IT</div><h2 style="font-size:56px">Keeper's Watch</h2>
+<p style="font-size:24px">Play free: <b>dylanpulver.github.io/keepers-watch</b></p>
+<p style="font-size:24px">Source: <b>github.com/dylanpulver/keepers-watch</b></p>
+<p style="font-size:24px">Video: <b>youtu.be/1w1EW1OzZBU</b></p>
+<p style="margin-top:30px;color:#9aa6b5">Built from December 31st, 2026 for the Starfield Labs Ultimate AI Game Hackathon. Headphones recommended.</p>
+</div>
+</body></html>
