@@ -57,7 +57,7 @@ td:first-child{color:#f2b544;font-weight:700;width:300px}
 <div class="q">ODILE: "Vessel ahead, close. Advise."</div>
 <p>They answer every order and warn you two lengths ahead, which is how you play the last night with the lamp out. All six sound effects are <b>ElevenLabs Sound Effects</b>.</p>
 </div><div style="width:470px">
-<p style="font-size:19px">In the game they speak through a <b>radio built in Web Audio</b>: band-pass filter, light saturation, a push-to-talk click, on one channel. Warnings cut in, a reply to your order cuts in over chatter, and arrivals wait their turn.</p>
+<p style="font-size:19px">In the game they speak through a <b>radio built in Web Audio</b>: band-pass filter, light saturation, a push-to-talk click, on one channel. Warnings and replies to your orders cut in; arrivals wait their turn.</p>
 <p style="font-size:19px">Every line is checked against its script by a local Whisper model (<b>tools/verify-voices.py</b>); five that came out clipped or unclear were rewritten and made again.</p>
 </div></div></div>
 
@@ -73,7 +73,7 @@ td:first-child{color:#f2b544;font-weight:700;width:300px}
 
 <div class="s"><div class="kick">ARCHITECTURE</div><h2>One simulation, three users</h2>
 <div class="row"><div style="flex:1"><ul>
-<li><b>sim.js</b>: the rules, pure and deterministic in 100 ms ticks, no DOM. It emits events; the game turns them into voices, sound and captions.</li>
+<li><b>sim.js</b>: the rules, pure and deterministic in 100 ms ticks, no DOM. It emits events; the game turns them into voices and captions.</li>
 <li><b>planner.js</b>: a test bot using cooperative space-time A*. Each boat gets the fastest route that keeps clear of every boat planned before it, waiting at anchor when it must.</li>
 <li><b>tools/check.mjs</b>: the bot must win every night with no wreck, and a player who does nothing must not win. Par is the bot's time plus 35%.</li>
 <li>The same bot drives the gameplay video, through the same commands a player uses.</li>
