@@ -1,0 +1,151 @@
+// The six nights. Maps are 20 x 12. '.' sea, '#' rock, '^' shore, 'L' lighthouse, 'a'..'e' berths.
+// Boats: at = arrival tick (10 ticks a second), x/y/dir = where they enter, period = ticks per tile
+// (smaller is faster). par is set from the test bot's best time (tools/check.mjs prints it).
+
+export const CAPTAINS = {
+  moss:  { name: 'Moss',  boat: "Gull's Rest", period: 10, hull: '#6b4a2f' },
+  petra: { name: 'Petra', boat: 'Little Wren', period: 6,  hull: '#d9d2c3' },
+  tomas: { name: 'Tomas', boat: 'Saltbox',     period: 8,  hull: '#3f6f8a' },
+  odile: { name: 'Odile', boat: 'Night Heron', period: 7,  hull: '#2b2f3a' },
+  bran:  { name: 'Bran',  boat: 'Ox',          period: 9,  hull: '#8a3b2c' },
+};
+
+export const BERTH_COLORS = { a: '#f2b544', b: '#4fc4b8', c: '#e86f8a', d: '#9a8cf0', e: '#9fd36a' };
+
+const boat = (at, captain, x, y, dir, berth) => ({ at, captain, x, y, dir, berth, period: CAPTAINS[captain].period });
+const beam = (range, speed, width = 0.3) => ({ range, speed, width });
+
+export const NIGHTS = [
+  {
+    name: 'First Fog', intro: 'n0', spare: 1, par: 380,
+    tip: 'Click a boat (or press 1 to 5), then an arrow key to give it a heading. Bring it to the berth with its colour.',
+    beam: beam(15, 1.1),
+    map: [
+      '....................',
+      '....................',
+      '^^^.................',
+      '^^a......#..........',
+      '^^^.................',
+      '^^^.................',
+      '^^b......##.........',
+      '^^^.................',
+      '^^^^^...............',
+      '^^^^^L.......#......',
+      '^^^^^^^.............',
+      '^^^^^^^^............',
+    ],
+    boats: [boat(20, 'moss', 19, 3, 'w', 'a'), boat(140, 'petra', 19, 0, 'w', 'b')],
+  },
+  {
+    name: 'Crossing Water', intro: 'n1', spare: 1, par: 410,
+    tip: 'Two boats heading for the same water? Press Space to drop anchor on one and let the other pass.',
+    beam: beam(15, 1.0),
+    map: [
+      '^^^^^^^^^...........',
+      '^^^^^^^^^...........',
+      '^^^a^^^^^.....#.....',
+      '^^^.................',
+      '^^^...........#.....',
+      '^^^...#.............',
+      '^^b.................',
+      '^^^.......##........',
+      '^^^.................',
+      '^^^^^^c.............',
+      '^^^^^^^^^L..........',
+      '^^^^^^^^^^^.........',
+    ],
+    boats: [boat(20, 'tomas', 19, 6, 'w', 'b'), boat(40, 'odile', 12, 0, 's', 'c'), boat(150, 'bran', 19, 3, 'w', 'a')],
+  },
+  {
+    name: 'The Narrows', intro: 'n2', spare: 1, par: 450,
+    tip: 'Rocks come up at low tide. The lamp shows them as it sweeps; once seen, they stay pencilled on your chart.',
+    beam: beam(16, 0.9),
+    map: [
+      '^^^^^^^^^^^^........',
+      '^^^^^^^^^^^^........',
+      '^^a......^^^........',
+      '^^^......#..........',
+      '^^^......#.....#....',
+      '^^b.................',
+      '^^^......#..........',
+      '^^^......#....#.....',
+      '^^c......#..........',
+      '^^^......##.........',
+      '^^^^^^^^^^^^L.......',
+      '^^^^^^^^^^^^^^......',
+    ],
+    boats: [boat(20, 'petra', 19, 5, 'w', 'c'), boat(60, 'moss', 15, 0, 's', 'a'), boat(170, 'tomas', 19, 8, 'w', 'b')],
+  },
+  {
+    name: 'Market Night', intro: 'n3', spare: 1, par: 630,
+    tip: 'Number keys pick boats fast: 1 is the first boat on the water.',
+    beam: beam(16, 1.0),
+    map: [
+      '^^^^^^^.............',
+      '^^^^^^^.......#.....',
+      '^^^^a^^.............',
+      '^^^^.......#........',
+      '^^b.................',
+      '^^^....#.......#....',
+      '^^^.................',
+      '^^c.........#.......',
+      '^^^.................',
+      '^^^^d^^^.....#......',
+      '^^^^^^^^^^L.........',
+      '^^^^^^^^^^^^^.......',
+    ],
+    boats: [
+      boat(20, 'bran', 19, 4, 'w', 'b'), boat(50, 'odile', 10, 0, 's', 'd'),
+      boat(130, 'petra', 19, 7, 'w', 'a'), boat(200, 'moss', 19, 2, 'w', 'c'),
+      boat(290, 'tomas', 19, 9, 'w', 'b'),
+    ],
+  },
+  {
+    name: 'Thick Fog', intro: 'n4', spare: 1, par: 630,
+    tip: 'The lamp reaches half as far tonight. Listen: captains call out rocks two lengths ahead.',
+    beam: beam(8, 0.7),
+    map: [
+      '^^^^^^^^^...........',
+      '^^^^^^^^^......#....',
+      '^^^^a^^^^...........',
+      '^^^^...........#....',
+      '^^b.....#...........',
+      '^^^..........#......',
+      '^^^......#..........',
+      '^^c.................',
+      '^^^....#......#.....',
+      '^^^^^^d^^...........',
+      '^^^^^^^^^^^^L.......',
+      '^^^^^^^^^^^^^^^.....',
+    ],
+    boats: [
+      boat(20, 'odile', 19, 3, 'w', 'a'), boat(80, 'tomas', 12, 0, 's', 'c'),
+      boat(150, 'bran', 19, 7, 'w', 'd'), boat(230, 'petra', 19, 5, 'w', 'b'),
+      boat(300, 'moss', 16, 0, 's', 'a'),
+    ],
+  },
+  {
+    name: 'Lamp Out', intro: 'n5', spare: 1, par: 660,
+    tip: 'No lamp tonight. Only the boats\u2019 own lights, their calls, and what you charted before.',
+    beam: null,
+    map: [
+      '^^^^^^^^^^..........',
+      '^^^^^^^^^^......#...',
+      '^^^^^a^^^...........',
+      '^^^^^....#..........',
+      '^^b..........#......',
+      '^^^.................',
+      '^^^.......#.........',
+      '^^c.................',
+      '^^^.....#.....#.....',
+      '^^^^^^d^^...........',
+      '^^^^^^^^^^^^L.......',
+      '^^^^^^^^^^^^^^^.....',
+    ],
+    boats: [
+      boat(20, 'moss', 19, 4, 'w', 'b'), boat(90, 'odile', 13, 0, 's', 'a'),
+      boat(170, 'petra', 19, 7, 'w', 'd'), boat(240, 'bran', 19, 2, 'w', 'c'),
+      boat(320, 'tomas', 19, 9, 'w', 'a'),
+    ],
+  },
+];

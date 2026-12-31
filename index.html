@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Keeper's Watch</title>
+<meta name="description" content="Talk fishing boats home through the fog. A small strategy game with voiced captains.">
+<meta property="og:title" content="Keeper's Watch">
+<meta property="og:description" content="Talk fishing boats home through the fog. A small strategy game with voiced captains.">
+<meta property="og:image" content="assets/img/cover.jpg">
+<link rel="icon" href="assets/img/icon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=IBM+Plex+Mono:wght@400;600&family=Nunito:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root { --ink: #f1e7d3; --dim: #9aa6b5; --amber: #f2b544; --bg: #070b14; --card: rgba(10,16,28,.92); }
+* { box-sizing: border-box; }
+html, body { margin: 0; height: 100%; background: var(--bg); color: var(--ink); font: 16px/1.45 Nunito, system-ui, sans-serif; overflow: hidden; }
+canvas#game { position: fixed; inset: 0; width: 100%; height: 100%; touch-action: none; }
+button { font: 700 16px Nunito, sans-serif; color: #10131a; background: var(--amber); border: 0; border-radius: 10px; padding: 11px 20px; cursor: pointer; }
+button.ghost { background: transparent; color: var(--ink); border: 1px solid rgba(241,231,211,.35); }
+button:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
+.hud { position: fixed; top: 12px; left: 16px; right: 16px; display: flex; justify-content: space-between; align-items: center; pointer-events: none; z-index: 2; }
+.hud .title { font: 700 22px Fraunces, serif; letter-spacing: .3px; }
+.hud .title small { display: block; font: 400 13px Nunito, sans-serif; color: var(--dim); }
+.hud .stats { font: 600 14px "IBM Plex Mono", monospace; color: var(--ink); text-align: right; }
+.hud .stats span { color: var(--dim); }
+.hud .btns { pointer-events: auto; display: flex; gap: 6px; margin-left: 12px; }
+.hud .btns button { padding: 6px 10px; font-size: 13px; }
+#radio { position: fixed; right: 16px; top: 70px; width: 300px; bottom: 16px; z-index: 2; display: flex; flex-direction: column; gap: 8px; pointer-events: none; }
+#radio h3 { margin: 0 0 4px; font: 600 12px "IBM Plex Mono", monospace; letter-spacing: 2px; color: var(--dim); }
+#radio .msg { background: rgba(10,16,28,.78); border-left: 3px solid var(--amber); padding: 7px 10px; border-radius: 6px; font: 400 13.5px/1.35 "IBM Plex Mono", monospace; opacity: 1; transition: opacity 1s; }
+#radio .msg b { font-weight: 600; }
+#radio .msg.old { opacity: .45; }
+#tip { position: fixed; left: 50%; bottom: 14px; transform: translateX(-50%); z-index: 2; background: rgba(10,16,28,.82); padding: 8px 16px; border-radius: 10px; font-size: 14px; color: var(--ink); max-width: min(720px, 90vw); text-align: center; pointer-events: none; transition: opacity .6s; }
+#pad { position: fixed; left: 50%; bottom: 58px; transform: translateX(-50%); z-index: 3; display: none; gap: 8px; }
+#pad button { width: 58px; height: 52px; padding: 0; font-size: 20px; background: rgba(241,231,211,.14); color: var(--ink); border: 1px solid rgba(241,231,211,.3); }
+#pad button.anchor { width: 88px; font-size: 14px; }
+.overlay { position: fixed; inset: 0; z-index: 5; display: none; align-items: center; justify-content: center; background: rgba(4,7,13,.55); }
+.overlay.on { display: flex; }
+.card { background: var(--card); border: 1px solid rgba(241,231,211,.14); border-radius: 16px; padding: 28px 30px; max-width: 560px; width: calc(100% - 32px); box-shadow: 0 20px 60px rgba(0,0,0,.6); max-height: 92vh; overflow: auto; }
+.card h2 { font: 700 30px Fraunces, serif; margin: 0 0 6px; }
+.card .kicker { font: 600 12px "IBM Plex Mono", monospace; letter-spacing: 2px; color: var(--amber); }
+.card p { color: #d8d0c0; }
+.card .row { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 18px; }
+.stars { font-size: 30px; letter-spacing: 6px; color: var(--amber); }
+.stars .off { color: #3a4150; }
+#title { background: linear-gradient(90deg, rgba(5,8,15,.92) 0%, rgba(5,8,15,.55) 45%, rgba(5,8,15,0) 75%), url(assets/img/keyart.jpg) center/cover; justify-content: flex-start; }
+#title .inner { padding: 0 7vw; max-width: 620px; }
+#title h1 { font: 700 clamp(44px, 7vw, 86px)/1 Fraunces, serif; margin: 0 0 14px; text-shadow: 0 4px 30px rgba(0,0,0,.7); }
+#title p { font-size: 18px; color: #e2d8c4; text-shadow: 0 2px 12px rgba(0,0,0,.9); }
+#title .credit { font-size: 13px; color: var(--dim); margin-top: 26px; }
+#nights .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-top: 14px; }
+#nights .grid button { background: rgba(241,231,211,.08); color: var(--ink); border: 1px solid rgba(241,231,211,.18); text-align: left; padding: 12px; }
+#nights .grid button:disabled { opacity: .35; cursor: default; }
+#nights .grid small { display: block; color: var(--amber); font-size: 13px; }
+ul.how { padding-left: 18px; color: #d8d0c0; font-size: 14.5px; }
+ul.how li { margin-bottom: 7px; }
+kbd { font: 600 12px "IBM Plex Mono", monospace; background: rgba(241,231,211,.12); border-radius: 4px; padding: 1px 5px; }
+@media (max-width: 900px) {
+  #radio { left: 8px; right: 8px; width: auto; top: auto; bottom: 120px; height: 96px; justify-content: flex-end; }
+  #radio h3 { display: none; }
+  #radio .msg { font-size: 12px; padding: 5px 8px; }
+  #radio .msg.old { display: none; }
+  #pad { display: flex; }
+  #tip { display: none; }
+  .hud .title { font-size: 17px; }
+  .hud .stats { font-size: 12px; }
+}
+</style>
+</head>
+<body>
+<canvas id="game"></canvas>
+
+<div class="hud" id="hud" hidden>
+  <div class="title" id="hud-title">First Fog<small>Night 1 of 6</small></div>
+  <div style="display:flex;align-items:center">
+    <div class="stats" id="hud-stats"></div>
+    <div class="btns"><button class="ghost" id="btn-pause" aria-label="Pause">II</button><button class="ghost" id="btn-sound" aria-label="Sound on or off">&#9835;</button></div>
+  </div>
+</div>
+<div id="radio" hidden><h3>RADIO · CH 16</h3></div>
+<div id="tip" hidden></div>
+<div id="pad" hidden>
+  <button data-cmd="w" aria-label="Head west">&#8592;</button>
+  <button data-cmd="n" aria-label="Head north">&#8593;</button>
+  <button data-cmd="s" aria-label="Head south">&#8595;</button>
+  <button data-cmd="e" aria-label="Head east">&#8594;</button>
+  <button data-cmd="anchor" class="anchor" aria-label="Anchor or go">Anchor</button>
+</div>
+
+<div class="overlay on" id="title"><div class="inner">
+  <h1>Keeper's Watch</h1>
+  <p>Six nights of fog. The fishing boats can't see a thing, and you have the lamp. Talk them home, one heading at a time, and mind the rocks.</p>
+  <div class="row" style="display:flex;gap:10px;flex-wrap:wrap">
+    <button id="play">Begin the watch</button>
+    <button class="ghost" id="open-nights">Nights</button>
+    <button class="ghost" id="open-how">How it was made</button>
+  </div>
+  <p class="credit">Headphones recommended. Voices and sound by ElevenLabs.</p>
+</div></div>
+
+<div class="overlay" id="intro"><div class="card">
+  <div class="kicker" id="intro-kicker">NIGHT 1 OF 6</div>
+  <h2 id="intro-name">First Fog</h2>
+  <p id="intro-text"></p>
+  <p id="intro-tip" style="color:var(--amber)"></p>
+  <div class="row"><button id="intro-go">Light the lamp</button><button class="ghost" id="intro-skip">Skip the message</button></div>
+</div></div>
+
+<div class="overlay" id="result"><div class="card">
+  <div class="kicker" id="res-kicker">NIGHT 1</div>
+  <h2 id="res-title">All home</h2>
+  <div class="stars" id="res-stars"></div>
+  <p id="res-text"></p>
+  <div class="row"><button id="res-next">Next night</button><button class="ghost" id="res-retry">Play it again</button><button class="ghost" id="res-menu">Nights</button></div>
+</div></div>
+
+<div class="overlay" id="nights"><div class="card">
+  <div class="kicker">THE WATCH</div>
+  <h2>Nights</h2>
+  <div class="grid" id="nights-grid"></div>
+  <div class="row"><button class="ghost" id="nights-close">Back</button></div>
+</div></div>
+
+<div class="overlay" id="pause"><div class="card">
+  <div class="kicker">PAUSED</div>
+  <h2>The fog can wait</h2>
+  <ul class="how">
+    <li>Pick a boat: click or tap it, or press <kbd>1</kbd> to <kbd>5</kbd> (<kbd>Tab</kbd> cycles).</li>
+    <li>Give a heading: arrow keys or <kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd>, or click the sea on the side you want it to go.</li>
+    <li>Drop or lift anchor: <kbd>Space</kbd>.</li>
+    <li>Each boat ties up only at the berth with its colour. Rocks sink boats; the shore just stops them.</li>
+    <li>Pause: <kbd>P</kbd> or <kbd>Esc</kbd>. Sound: <kbd>M</kbd>.</li>
+  </ul>
+  <div class="row"><button id="pause-resume">Resume</button><button class="ghost" id="pause-restart">Restart night</button><button class="ghost" id="pause-menu">Nights</button></div>
+</div></div>
+
+<div class="overlay" id="how"><div class="card">
+  <div class="kicker">HOW IT WAS MADE</div>
+  <h2>Made with AI, openly</h2>
+  <p>Keeper's Watch is an original game, built December 31st, 2026 to January 2027 for the Starfield Labs Ultimate AI Game Hackathon. It is an entry by Dylan Pulver, and AI tools did the making:</p>
+  <ul class="how">
+    <li><b>Rules, code, nights and story:</b> Claude (Anthropic), working in Claude Code, designed the game, wrote every line of code and the script, and wrote a test bot that plans every boat's route in space and time. The bot proves each night can be won with no wrecks and sets par.</li>
+    <li><b>Voices:</b> ElevenLabs Text to Speech: five captains and the harbor master, 68 lines, with stock ElevenLabs voices. The game puts the captains through a radio filter as they talk.</li>
+    <li><b>Sound effects:</b> ElevenLabs Sound Effects: foghorn, harbor ambience, radio click, hull on rock, ship's bell, rope creak.</li>
+    <li><b>Key art:</b> OpenAI GPT Image (title screen). The harbor itself is drawn live in code.</li>
+    <li><b>Music:</b> generated live in your browser by code Claude wrote (Web Audio API); no recorded music.</li>
+  </ul>
+  <p style="font-size:14px">Source and notes: <a style="color:var(--amber)" href="https://github.com/dylanpulver/keepers-watch">github.com/dylanpulver/keepers-watch</a></p>
+  <div class="row"><button class="ghost" id="how-close">Back</button></div>
+</div></div>
+
+<script type="module" src="src/main.js"></script>
+</body>
+</html>

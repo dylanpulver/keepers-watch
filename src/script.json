@@ -1,0 +1,150 @@
+{
+  "model": "eleven_multilingual_v2",
+  "voices": {
+    "moss": {
+      "voice": "N2lVS1w4EtoT3dr4eOWO",
+      "stability": 0.45,
+      "similarity": 0.8,
+      "style": 0.35
+    },
+    "petra": {
+      "voice": "cgSgspJ2msm6clMCkdW9",
+      "stability": 0.4,
+      "similarity": 0.8,
+      "style": 0.45
+    },
+    "tomas": {
+      "voice": "TX3LPaxmHKxFdv7VOQHJ",
+      "stability": 0.35,
+      "similarity": 0.8,
+      "style": 0.5
+    },
+    "odile": {
+      "voice": "Xb7hH8MSUJpSbSDYk0k2",
+      "stability": 0.6,
+      "similarity": 0.8,
+      "style": 0.2
+    },
+    "bran": {
+      "voice": "IKne3meq5aSn9XLyUdCD",
+      "stability": 0.4,
+      "similarity": 0.8,
+      "style": 0.45
+    },
+    "hale": {
+      "voice": "JBFqnCBsd6RMkjVDRZzb",
+      "stability": 0.55,
+      "similarity": 0.8,
+      "style": 0.3
+    }
+  },
+  "lines": {
+    "moss": {
+      "hello": "Keeper, Gull's Rest here. Coming in slow. Can't see my own bow.",
+      "n": "Bringing her north.",
+      "e": "East it is.",
+      "s": "Turning south, Keeper.",
+      "w": "Heading west.",
+      "anchor": "Anchor's down. Waiting on you.",
+      "go": "Underway again.",
+      "rocks": "Breakers ahead, Keeper! Rocks!",
+      "boat": "There's a boat off my bow!",
+      "halt": "Can't go that way. I've stopped her.",
+      "docked": "Tied up. Thank you, Keeper. Kettle's on.",
+      "wreck": "We've struck rock! We're all right, but she's done for tonight."
+    },
+    "petra": {
+      "hello": "Hi Keeper, it's Petra on the Little Wren! I'm totally blind out here.",
+      "n": "North, got it!",
+      "e": "Going east!",
+      "s": "South, okay!",
+      "w": "Going west, on it!",
+      "anchor": "Anchor down. I'll wait.",
+      "go": "And we're off!",
+      "rocks": "Oh no, oh no, rocks right ahead!",
+      "boat": "Someone's right in front of me!",
+      "halt": "I can't go there! I've stopped.",
+      "docked": "Made it! You're the best, Keeper!",
+      "wreck": "Ow! We hit something! Everyone's fine, but the Wren's stuck."
+    },
+    "tomas": {
+      "hello": "Uh, Keeper? This is Tomas, on the Saltbox. First season. Please talk me in.",
+      "n": "North. Okay. North.",
+      "e": "East, right, east.",
+      "s": "Um, south. Turning south.",
+      "w": "West. Going west.",
+      "anchor": "Anchor's down. Is that right?",
+      "go": "Moving again.",
+      "rocks": "Keeper, I think those are rocks! Right ahead!",
+      "boat": "There's a boat! Right there!",
+      "halt": "I can't, it's the shore! I've stopped.",
+      "docked": "I'm in. I'm actually in. Thank you, Keeper!",
+      "wreck": "I hit them. I hit the rocks. I'm okay, but the boat isn't."
+    },
+    "odile": {
+      "hello": "Night Heron, inbound. Visibility nil. Awaiting your heading, Keeper.",
+      "n": "North. Understood.",
+      "e": "Coming to east.",
+      "s": "South. Understood.",
+      "w": "West. Understood.",
+      "anchor": "Anchored. Holding position.",
+      "go": "Proceeding.",
+      "rocks": "Rocks. Dead ahead. Advise.",
+      "boat": "Vessel ahead, close. Advise.",
+      "halt": "Negative. That's the shoreline. Stopped.",
+      "docked": "Night Heron secure. Well done, Keeper.",
+      "wreck": "We've run aground. The crew are safe. I'm sorry, Keeper."
+    },
+    "bran": {
+      "hello": "Keeper! Bran here on the Ox, full hold of crab and no idea where I am!",
+      "n": "North, no worries!",
+      "e": "East, easy!",
+      "s": "South, you got it!",
+      "w": "West, here we go!",
+      "anchor": "Anchor's down, mate. Take your time.",
+      "go": "Right, off we go!",
+      "rocks": "Whoa, rocks! Big ones, right ahead!",
+      "boat": "Oi, there's a boat in my way!",
+      "halt": "Can't go there, mate. Stopped her.",
+      "docked": "Home! Crab's on me tonight, Keeper!",
+      "wreck": "Ah, we've hit the rocks! We're fine, but the Ox is going nowhere."
+    },
+    "hale": {
+      "n0": "Keeper. Hale here, at the harbor office. The fog came in at dusk, and it isn't lifting. The boats are still out, and they can't see a thing. You can. Pick a boat, give it a heading, and bring it to the berth that matches its flag. And mind the rocks.",
+      "n1": "Two home, and none on the rocks. Good. Tonight there are three. If two boats want the same water, tell one to drop anchor and let the other pass.",
+      "n2": "Tonight it's the Narrows. The tide is low, and the rocks come up near the mouth. The lamp will show them to you, if you watch where it sweeps.",
+      "n3": "Market night. Five boats, all wanting home at once. Keep them apart, and keep your nerve.",
+      "n4": "The fog is thicker tonight than I've seen it in thirty years. The lamp won't reach as far. Listen to them. They'll tell you what they see.",
+      "n5": "Keeper, bad news. The lamp's motor has gone, and there's no part until the ferry runs. Tonight you have only their lights, and their voices. Trust them. They trust you.",
+      "end": "Every boat home, every night. The fog lifted at four this morning, and there you were, still at the glass. Saltmere owes you, Keeper. Get some sleep.",
+      "fail": "A boat's on the rocks. The crew are safe; the lifeboat has them. Let's try the night again."
+    }
+  },
+  "sfx": {
+    "foghorn": {
+      "text": "A single deep foghorn blast from a lighthouse across a foggy harbor at night, distant and echoing",
+      "seconds": 3.5
+    },
+    "ambience": {
+      "text": "Calm night harbor ambience: gentle waves lapping on wooden pilings, a distant bell buoy ringing slowly, soft wind, no music",
+      "seconds": 12,
+      "loop": true
+    },
+    "click": {
+      "text": "Short radio transmit click with a tiny burst of static, walkie-talkie push to talk",
+      "seconds": 0.6
+    },
+    "crash": {
+      "text": "Wooden fishing boat hull crunching against rocks, splintering wood and a splash",
+      "seconds": 2
+    },
+    "docked": {
+      "text": "Ship's brass bell rung twice, clear and bright, short",
+      "seconds": 1.6
+    },
+    "creak": {
+      "text": "Rope and wooden boat creak as a small boat turns in the water, short",
+      "seconds": 1
+    }
+  }
+}
