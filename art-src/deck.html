@@ -1,4 +1,4 @@
-<!DOCTYPE html><html><head><meta charset="utf-8">
+<!DOCTYPE html><html><head><meta charset="utf-8"><title>Keeper's Watch</title>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,700&family=IBM+Plex+Mono:wght@400;600&family=Nunito:wght@400;700&display=swap" rel="stylesheet">
 <style>
 @page{size:1280px 720px;margin:0}
@@ -46,7 +46,7 @@ td:first-child{color:#f2b544;font-weight:700;width:300px}
 <li><b>Market Night</b>: five boats at once.</li>
 <li><b>Thick Fog</b>: the lamp reaches half as far.</li>
 <li><b>Lamp Out</b>: no beam at all. Only the boats' lights and their voices.</li>
-</ul><p style="margin-top:20px">One wreck allowed per night. No wrecks for two stars; no wrecks inside par for three.</p></div>
+</ul><p style="margin-top:20px">One wreck allowed per night; a collision sinks both boats and ends it. No wrecks for two stars; no wrecks inside par for three.</p></div>
 <img src="deck/f150.jpg" width="560"></div></div>
 
 <div class="s"><div class="kick">BEST PROJECT BUILT WITH ELEVENLABS</div><h2>The voices carry the game</h2>
@@ -63,10 +63,10 @@ td:first-child{color:#f2b544;font-weight:700;width:300px}
 
 <div class="s"><div class="kick">USE OF AI</div><h2>Every tool, and what it did</h2>
 <table>
-<tr><td>Claude (Anthropic), in Claude Code</td><td>Designed the game and rules, wrote all the code (about 1,100 lines), the six nights and the script.</td></tr>
+<tr><td>Claude Opus 5.5 (Anthropic), in Claude Code</td><td>Designed the game and rules, wrote all the code (about 1,100 lines), the six nights and the script.</td></tr>
 <tr><td>ElevenLabs Text to Speech</td><td>All 68 spoken lines, through the API (<b>tools/voices.py</b> reads <b>src/script.json</b>).</td></tr>
 <tr><td>ElevenLabs Sound Effects</td><td>Foghorn, harbor ambience loop, radio click, hull on rock, ship's bell, rope creak.</td></tr>
-<tr><td>OpenAI GPT Image</td><td>Title key art and cover. The harbor is drawn live in code.</td></tr>
+<tr><td>OpenAI GPT Image (gpt-image-2.6-flare)</td><td>Title key art and cover. The harbor is drawn live in code.</td></tr>
 <tr><td>whisper.cpp (local)</td><td>Checks every voice file against its line.</td></tr>
 <tr><td>Web Audio API</td><td>The music: a drone and bell notes from a seeded random walk, generated live. No recorded music.</td></tr>
 </table></div>
@@ -75,7 +75,7 @@ td:first-child{color:#f2b544;font-weight:700;width:300px}
 <div class="row"><div style="flex:1"><ul>
 <li><b>sim.js</b>: the rules, pure and deterministic in 100 ms ticks, no DOM. It emits events; the game turns them into voices, sound and captions.</li>
 <li><b>planner.js</b>: a test bot using cooperative space-time A*. Each boat gets the fastest route that keeps clear of every boat planned before it, waiting at anchor when it must.</li>
-<li><b>tools/check.mjs</b>: the bot must win every night with no wreck, and a player who does nothing must not win. The bot's time sets par.</li>
+<li><b>tools/check.mjs</b>: the bot must win every night with no wreck, and a player who does nothing must not win. Par is the bot's time plus 35%.</li>
 <li>The same bot drives the gameplay video, through the same commands a player uses.</li>
 </ul></div><img src="deck/f112.jpg" width="500"></div>
 <div class="foot">Plain JavaScript modules on a canvas · no framework · no build step · runs on desktop and phone</div></div>
@@ -84,7 +84,7 @@ td:first-child{color:#f2b544;font-weight:700;width:300px}
 <div class="kick">PLAY IT</div><h2 style="font-size:56px">Keeper's Watch</h2>
 <p style="font-size:24px">Play free: <b>dylanpulver.github.io/keepers-watch</b></p>
 <p style="font-size:24px">Source: <b>github.com/dylanpulver/keepers-watch</b></p>
-<p style="font-size:24px">Video: <b>youtu.be/1w1EW1OzZBU</b></p>
+<p style="font-size:24px">Video: <b>youtu.be/914Z4t3XmRQ</b></p>
 <p style="margin-top:30px;color:#9aa6b5">Built from December 31st, 2026 for the Starfield Labs Ultimate AI Game Hackathon. Headphones recommended.</p>
 </div>
 </body></html>

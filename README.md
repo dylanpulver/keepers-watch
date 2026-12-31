@@ -4,7 +4,7 @@ Six nights of fog. The fishing boats can't see a thing, and you have the lamp. T
 
 **Play it free in your browser: https://dylanpulver.github.io/keepers-watch/** (desktop or phone, headphones recommended)
 
-Gameplay video (2:54): https://youtu.be/1w1EW1OzZBU
+Gameplay video (3:25): https://youtu.be/914Z4t3XmRQ
 
 ![Keeper's Watch](assets/img/cover.jpg)
 
@@ -17,7 +17,7 @@ You keep the lighthouse at Saltmere harbor. Boats come in out of the fog, and ea
 - **Drop or lift anchor**: `Space`. Two boats heading for the same water? Anchor one and let the other pass.
 - **Rocks** sink boats. They hide in the fog: you see them only when the lamp's beam sweeps over them, when a boat's own light is on them, or when a captain shouts that there are rocks ahead. Every rock you see stays pencilled on your chart, even if you retry the night.
 - The shore and other boats' berths just make a captain stop. Boats crashing into each other sink both.
-- Each night allows one wreck. No wrecks earns two stars, and no wrecks inside par earns three.
+- Each night allows one wreck; a collision sinks both boats, which ends the night. No wrecks earns two stars, and no wrecks inside par earns three. Par is the test bot's time plus 35%.
 
 The nights build up: crossing traffic, a narrow channel, a busy market night, fog so thick the lamp reaches half as far, and a last night when the lamp's motor fails and you have only the boats' lights and their voices.
 
@@ -33,10 +33,10 @@ Keeper's Watch is an entry by Dylan Pulver for the Starfield Labs Ultimate AI Ga
 
 | Tool or model | What it did |
 | --- | --- |
-| **Claude (Anthropic), in Claude Code** | Designed the game and its rules, wrote all of the code (simulation, rendering, sound engine, input, test bot), designed the six nights, and wrote the script: five captains and the harbor master. |
+| **Claude Opus 5.5 (Anthropic, `claude-opus-5-5`), in Claude Code** | Designed the game and its rules, wrote all of the code (simulation, rendering, sound engine, input, test bot), designed the six nights, and wrote the script: five captains and the harbor master. |
 | **ElevenLabs Text to Speech** (`eleven_multilingual_v2`, stock voices) | Every spoken line: 68 lines for five captains and the harbor master, made through the API by `tools/voices.py` from `src/script.json`. |
 | **ElevenLabs Sound Effects** | All six sound effects: the foghorn, the looping harbor ambience, the radio click, a hull on rock, the ship's bell and a rope creak. |
-| **OpenAI GPT Image** | The title-screen key art (`assets/img/keyart.jpg`) and the cover image. The harbor itself is drawn live in code. |
+| **OpenAI GPT Image** (`gpt-image-2.6-flare`, Images API) | The title-screen key art (`assets/img/keyart.jpg`) and the cover image. The harbor itself is drawn live in code. |
 | **whisper.cpp** (Whisper large-v3-turbo, run locally) | Checks that every voice file says its script line (`tools/verify-voices.py`); five lines that came out clipped or unclear were rewritten and made again. |
 
 The music is generated live in the browser by code Claude wrote (Web Audio API): a low drone and bell notes placed by a seeded random walk. No recorded music is used.
@@ -52,7 +52,7 @@ In the game, captains speak through a radio built in Web Audio (band-pass filter
 Plain JavaScript modules on an HTML canvas, no framework, no build step.
 
 - `src/sim.js`: the rules, pure and deterministic, in 100 ms ticks. No DOM, so the game, the test bot and the planner run the same code. It emits events (a captain speaks, a boat docks, a rock is charted) that the game turns into sound and captions.
-- `src/planner.js`: the test bot. A cooperative space-time A* search: as each boat arrives it gets the fastest route to its berth that keeps clear of every boat planned before it, waiting at anchor when it must. It knows where every rock is, which the player does not. It proves each night winnable, sets par, and drives the gameplay video.
+- `src/planner.js`: the test bot. A cooperative space-time A* search: as each boat arrives it gets the fastest route to its berth that keeps clear of every boat planned before it, waiting at anchor when it must. It knows where every rock is, which the player does not. It proves each night winnable, sets par (its time plus 35%), and drives the gameplay video.
 - `src/levels.js`: the six nights, captains and berth colours.
 - `src/render.js`: sea, fog (one value per tile, drawn small and scaled up so it blurs, with drifting mist), the beam, charted rocks, berths and boats.
 - `src/audio.js`: loading, the radio channel, narration with music ducking, and the generated score.

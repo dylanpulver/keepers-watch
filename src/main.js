@@ -76,6 +76,7 @@ function finish() {
   $('res-next').textContent = won ? (last ? 'Dawn' : 'Next night') : 'Try again';
   $('res-next').onclick = () => won ? (last ? ending() : startNight(night + 1)) : startNight(night, { skipIntro: true });
   $('res-retry').style.display = won ? '' : 'none';
+  $('res-menu').style.display = '';
   setTimeout(() => show('result'), won ? 900 : 1400);
 }
 
@@ -87,6 +88,7 @@ function ending() {
   $('res-text').textContent = script.lines.hale.end;
   $('res-next').textContent = 'Nights'; $('res-next').onclick = openNights;
   $('res-retry').style.display = 'none';
+  $('res-menu').style.display = 'none';
   show('result'); hud(false);
   audio.narrate('end');
 }
